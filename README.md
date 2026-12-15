@@ -87,4 +87,53 @@ You keep your exact SDK, your exact model IDs (`claude-haiku-5-5`, `claude-sonne
 
 | Claude Model | Model ID | Official Input / Output | SlashModel Cheapest Live Channel | Context / Max Output | Savings |
 | :--- | :--- | ---: | ---: | :---: | ---: |
-| **Claude Haiku 5.
+| **Claude Haiku 5.5** | `claude-haiku-5-5` | $0.10 / $0.50 | **$0.031 / $0.152** | 1M / 128K | **~69% off** |
+| **Claude Sonnet 5.5** | `claude-sonnet-5-5` | $2.00 / $10.00 | **$0.607 / $3.034** | 1M / 64K | **~69% off** |
+| **Claude Opus 5.5** | `claude-opus-5-5` | $4.00 / $20.00 | **$1.214 / $6.067** | 1M / 128K | **~69% off** |
+| **Claude Fable 5.2** | `claude-fable-5-2` | $8.00 / $40.00 | **$2.427 / $12.134** | 1M / 128K | **~69% off** |
+| **Claude Fable 5.1** | `claude-fable-5-1` | $10.00 / $50.00 | **$3.034 / $15.167** | 1M / 128K | **~69% off** |
+
+*Note: SlashModel prices reflect live channel rates as of mid-December 2026 and follow channel costs day to day. Prompt-caching discounts are also passed through on every channel (for example, Opus 5.5 cache reads drop from $0.20 to $0.061/MTok, and Sonnet 5.5 cache reads drop from $0.10 to $0.031/MTok).*
+
+### Why Engineering Teams Switch to SlashModel
+
+- **Full Claude Lineup Coverage:** Run Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2, and Fable 5.1 from one balance—all with the same ~69% live-channel discount profile.
+- **Drop-In Compatibility:** Works natively with **Claude Code**, the Anthropic Messages API, and OpenAI Chat Completions tools like Cursor, Cline, and Zed.
+- **Automatic Multi-Channel Failover:** Every request automatically retries up to 3 channels if one stalls before streaming. You pay only for the channel that answers—and **$0** if none responds.
+- **Granular Key Controls:** Choose routing modes (`:auto`, `:floor` cheapest-first, `:nitro` fastest-first, or `:stable`), set per-key maximum token price ceilings, and pin spending caps.
+- **One Key, Multi-Model Freedom:** Top up prepaid balances starting at **$10**—with **UPI, cards, PayPal, and crypto** supported and no monthly subscription.
+
+### Switch in 30 Seconds (Claude Code & SDK Example)
+
+For **Claude Code**, point your terminal to SlashModel without changing a single workflow:
+
+```bash
+export ANTHROPIC_BASE_URL=[https://api.slashmodel.com](https://api.slashmodel.com)
+export ANTHROPIC_AUTH_TOKEN=sk-sm-your-key-here
+claude --model claude-opus-5-5
+```
+
+For **OpenAI-compatible apps**, set `base_url="https://api.slashmodel.com/v1"` and keep using your existing SDK.
+
+## Frequently Asked Questions About Claude API Pricing
+
+### What is the cheapest Claude API model in 2026?
+**Claude Haiku 5.5** is the most affordable model at **$0.10 per million input tokens** and **$0.50 per million output tokens** officially (or from **$0.031 / $0.152 per MTok** on SlashModel). Using Anthropic's Batch API cuts official rates in half to **$0.05 / $0.25 per MTok**.
+
+### Does prompt caching work together with the Batch API?
+Yes. Anthropic's Batch API 50% discount stacks with prompt caching multipliers, which can reduce repeated input costs by over 90% on eligible asynchronous workloads.
+
+### Why are Haiku, Sonnet, Opus, and Fable cheaper on SlashModel than directly on Anthropic?
+SlashModel sources capacity across multiple AI infrastructure channels and routes each request to the lowest-cost healthy channel based on your key's routing strategy—passing those wholesale savings directly to developers while keeping exact model fidelity.
+
+### Can I use SlashModel with Claude Code and Cursor?
+Yes. SlashModel speaks both the **Anthropic Messages API** (used by Claude Code) and **OpenAI Chat Completions** (used by Cursor, Cline, and Zed), and it passes prompt-caching discounts straight through so multi-turn coding sessions stay dramatically cheaper.
+
+### Is there a free trial to test Claude API on SlashModel?
+Yes. New users receive free starter credit on signup with no credit card required, and prepaid top-ups start at just $10 whenever you are ready to scale.
+
+## Stop Overpaying for Claude Tokens — Start Free Today
+
+Whether you are running high-volume Haiku 5.5 pipelines, coding all day on Sonnet 5.5 or Opus 5.5, or tackling frontier reasoning with Fable 5.2, paying full retail per-token rates leaves thousands of dollars on the table every quarter. Swap one base URL, keep your exact code, and start saving ~69% immediately.
+
+> **Test Haiku 5.5, Sonnet 5.5, Opus 5.5, and Fable 5.2 with zero risk:** [Create your free SlashModel account now](https://slashmodel.com/register) to claim free starter credits—no credit card required—and generate your API key in under 60 seconds.
